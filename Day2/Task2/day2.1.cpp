@@ -6,7 +6,7 @@
 #include <chrono> 
 
 int main() {
-    std::ifstream inputFile("input.txt");
+    std::ifstream inputFile("../input.txt");
     std::string fileContent;
 
     std::getline(inputFile, fileContent);

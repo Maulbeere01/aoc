@@ -15,7 +15,7 @@ std::vector<std::string> read_lines(const std::string& filepath) {
 }
 
 int main() {
-    std::vector<std::string> rows = read_lines("input.txt");
+    std::vector<std::string> rows = read_lines("../input.txt");
     int total_result = 0;
 
     for (const auto& row : rows) {

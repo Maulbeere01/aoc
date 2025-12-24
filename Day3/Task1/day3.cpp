@@ -18,7 +18,7 @@ std::vector<std::string> readRows(const std::string& file) {
 }
 
 int main() {
-    std::vector<std::string> allRows = readRows("input.txt");
+    std::vector<std::string> allRows = readRows("../input.txt");
     int res = 0;
 
     for (auto& row : allRows) {

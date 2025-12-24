@@ -18,7 +18,7 @@ std::vector<std::string> readRows(const std::string& file) {
 }   
 
 int main() {
-    std::vector<std::string> allRows = readRows("input.txt");
+    std::vector<std::string> allRows = readRows("../input.txt");
     std::string data = allRows[0];
     int64_t res = 0;
     int i = 0;
