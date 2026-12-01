@@ -1,0 +1,6 @@
+input.txt
+
+build/
+compile_commands.json
+.cache/
+a.out

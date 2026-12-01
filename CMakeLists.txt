@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.25)
+project(aoc CXX)
+
+set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+add_compile_options(-O2 -Wall -Wextra)
+
+file(GLOB DAYS RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS */day*/day*.cpp)
+foreach(src ${DAYS})
+    get_filename_component(dir ${src} DIRECTORY)
+    string(REPLACE "/" "_" name ${dir})
+    add_executable(${name} ${src})
+    target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR})
+    target_compile_definitions(${name} PRIVATE AOC_DAY_DIR="${CMAKE_SOURCE_DIR}/${dir}")
+endforeach()
