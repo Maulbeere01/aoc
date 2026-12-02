@@ -1,13 +1,13 @@
 solve_part_1(Input, Result) :-
     string_chars(Input, List),
-    solve(List, r, Result).
+    solve(List, r, 0, Result).
 
-solve([], _, 0).
+solve([], _, Akk, Akk).
 
-solve([H|T], CurrentColor, Result) :-
+solve([H|T], CurrentColor, Akk, Result) :-
     travel(CurrentColor, H, Cost),
-    solve(T, H, ResultRest),
-    Result is ResultRest + Cost.
+    NAkk is Akk + Cost,
+    solve(T, H, NAkk, Result).
 
 next(r, o).
 next(o, y).
@@ -18,39 +18,38 @@ next(v, r).
 
 travel(From, To, Cost) :-
     next(From, Next),
-    go_to(Next, To, CostNext),
-    Cost is CostNext + 1.
+    go_to(Next, To, 1, Cost).
 
-go_to(Color, Color, 0) :- !.
+go_to(Color, Color, Akk, Akk) :- !.
 
-go_to(From, To, Cost) :-
+go_to(From, To, Akk, Cost) :-
     next(From, Next),
-    go_to(Next, To, CostNext),
-    Cost is CostNext + 1.
+    NAkk is Akk + 1,
+    go_to(Next, To, NAkk, Cost).
 
 solve_part_2(Input, Result) :-
     string_chars(Input, List),
-    solve2(List, [r, v, b, g, y, o], r, Result).
+    solve2(List, [r, v, b, g, y, o], r, 0, Result).
 
-solve2(_, [], _, 0).
+solve2(_, [], _, Akk, Akk).
 
-solve2(L, [H|T], LastColor, Result) :-
-    count_occur(L, H, 0),
+solve2(L, [H|T], LastColor, Akk, Result) :-
+    count_occur(L, H, 0, 0),
     !,
-    solve2(L, T, LastColor, Result).
+    solve2(L, T, LastColor, Akk, Result).
 
-solve2(L, [H|T], LastColor, Result) :-
-    count_occur(L, H, Count),
+solve2(L, [H|T], LastColor, Akk, Result) :-
+    count_occur(L, H, 0, Count),
     travel(LastColor, H, SwitchCost),
-    solve2(L, T, H, ResultRest),
-    Result is ResultRest + SwitchCost + ((Count - 1) * 6).
+    NAkk is Akk + SwitchCost + ((Count - 1) * 6),
+    solve2(L, T, H, NAkk, Result).
 
-count_occur([], _, 0).
+count_occur([], _, Akk, Akk).
 
-count_occur([H|T], H, Count) :-
+count_occur([H|T], H, Akk, Count) :-
     !,
-    count_occur(T, H, CountRest),
-    Count is CountRest + 1.
+    NAkk is Akk + 1,
+    count_occur(T, H, NAkk, Count).
 
-count_occur([_|T], C, Count) :-
-    count_occur(T, C, Count).
+count_occur([_|T], C, Akk, Count) :-
+    count_occur(T, C, Akk, Count).
