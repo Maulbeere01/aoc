@@ -1,6 +1,19 @@
 #include "aoc.hpp"
 
-const string TEST = "r?v";
+const string TEST = R"(rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r)";
 
 vector<string> split(const string &str, size_t len)
 {
@@ -53,11 +66,15 @@ long long part1(const vector<string> &barcodes)
     return sum;
 }
 
-long long part2()
-{ return 0; }
+long long part2(const string& barcode)
+{ 
+    return solve(barcode);
+}
 
 int main()
 {
-    cout << "day 4.1: " << part1(split_lines(read_input())) << '\n';
-    cout << "day 4.2: " << part2() << '\n';
+    string barcodes = read_input();
+    cout << "day 4.1: " << part1(split_lines(barcodes)) << '\n';
+    erase(barcodes, '\n');
+    cout << "day 4.2: " << part2(barcodes) << '\n';
 }
